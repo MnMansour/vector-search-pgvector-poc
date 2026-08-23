@@ -1,0 +1,24 @@
+{
+  "name": "vector-search-pgvector-poc",
+  "version": "1.0.0",
+  "description": "Semantic Vector Search PoC with TypeScript, OpenAI & pgvector",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down -v"
+  },
+  "dependencies": {
+    "@langchain/textsplitters": "^0.1.0",
+    "dotenv": "^16.4.0",
+    "openai": "^4.28.0",
+    "pg": "^8.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

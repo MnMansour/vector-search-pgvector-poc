@@ -1,0 +1,15 @@
+# Runbook: Emergency Recovery for API & Database Outages
+
+## Section 1: Memory Leaks and Node.js Crashes
+When Node.js instances encounter out-of-memory (OOM) errors, heap memory spikes past 90%.
+Resolution:
+1. Generate heap dump: node --heap-prof app.js
+2. Trigger graceful pod restart: kubectl rollout restart deployment/api-service
+
+## Section 2: PostgreSQL Pool Exhaustion
+Symptoms include HTTP 500 status codes and log lines displaying "FATAL: remaining connection slots are reserved for non-replication superuser connections".
+Resolution:
+1. Identify blocking connections:
+   SELECT pid, query, state, age(clock_timestamp(), query_start) FROM pg_stat_activity WHERE state != 'idle';
+2. Execute connection pool flush:
+   /usr/local/bin/flush_db_pool.sh --force-terminate-idle
